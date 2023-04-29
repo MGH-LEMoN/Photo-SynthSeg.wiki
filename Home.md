@@ -6,8 +6,8 @@ Forked from the original [SynthSeg](https://github.com/BBillot/SynthSeg)
 > _**>>> Branches on the repo:**_
 * _master_ - Original SynthSeg
 * _lesion-SynthSeg_ - Same as above
-* _photos-fixed-spacing_ - Branch for SynthSeg on Photos (with fixed spacing)
-* _photos-variable-spacing_ - Branch for SynthSeg on Photos (with variable spacing)
+* _fixed-spacing_ - Branch for SynthSeg on Photos (with fixed spacing)
+* _variable-spacing_ - Branch for SynthSeg on Photos (with variable spacing)
 
 *_NOTE:_* You will almost always work with the `photo-{fixed|variable}-spacing` branch.
 
@@ -28,10 +28,24 @@ _Directory Structure:_ (followed by a description of contents)
 
 <img width="169" alt="image" src="https://user-images.githubusercontent.com/9400767/235188566-d9144dfc-2eb9-4a47-996a-1a2216f919ba.png">
 
-> _**data**_
-* _4harshaHCP_ - HCP data to quantify reconstruction error on synthetic data.
-* _prob_atlases_ - Atlas templates for the population. Copy of `/cluster/vive/prob_atlases`
-* _uw_photo_ - Subset of `/cluster/vive/UW_photo_recon`
+> _**data**_ - data for Photo-SynthSeg. For more information, please refer to instructions.txt in the same folder.
+* _SynthSeg_label_maps_manual_auto_photos_ - Segmentation maps (whole brain) for training Photo-SynthSeg
+* _SynthSeg_label_maps_manual_auto_photos_noCerebellumOrBrainstem_ - Segmentation maps (whole brain) without Cerebellum and Brainstem
+* _SynthSeg_label_maps_manual_auto_photos_noCerebellumOrBrainstem_lh_ - Segmentation maps (hemi brain) without Cerebellum and Brainstem
+* _SynthSeg_param_files_manual_auto_photos_ - (see below)
+* _SynthSeg_param_files_manual_auto_photos_noCerebellumOrBrainstem_ -
+
+    _generation_charm_choroid_lesions_lh.npy_ - generation labels (i.e., the set of unique labels in the segmentation)
+
+    _generation_classes_charm_choroid_lesions_gm_lh.npy_ - the generation classes (which group some CSF classes, hippocampus with amygdala, etc)
+
+    _segmentation_new_charm_choroid_lesions_lh.npy_ - segmentation labels (which ignore some segmentation labels, like the CSF around the skull, which is label 24). Please note that the number of neutral labels is 7.
+
+    _topo_classes_lh.npy_ - For more information, please refer to `~/Photo-SynthSeg/scripts/tutorials/2-generation-explained.py`
+
+* _SynthSeg_param_files_manual_auto_photos_noCerebellumOrBrainstem_lh_
+* _SynthSeg_test_data_ -  
+
 
 > _**ext**_ - External modules used in the project
 * _lab2im_ - `utils.py` is an exact copy of lab2im/utils.py from SynthSeg. Some functions that are dependent on tensorflow/keras have been commented out.
