@@ -37,9 +37,9 @@ _Directory Structure:_ (followed by a description of contents)
 
     _generation_charm_choroid_lesions_lh.npy_ - generation labels (i.e., the set of unique labels in the segmentation)
 
-    _generation_classes_charm_choroid_lesions_gm_lh.npy_ - the generation classes (which group some CSF classes, hippocampus with amygdala, etc)
+    _generation_classes_charm_choroid_lesions_gm_lh.npy_ - the generation classes (which group some CSF classes, hippocampus with the amygdala, etc.)
 
-    _segmentation_new_charm_choroid_lesions_lh.npy_ - segmentation labels (which ignore some segmentation labels, like the CSF around the skull, which is label 24). Please note that the number of neutral labels is 7.
+    _segmentation_new_charm_choroid_lesions_lh.npy_ - segmentation labels (which ignore some segmentation labels, like the CSF around the skull, which is label 24). So that you know, the number of neutral labels is 7.
 
     _topo_classes_lh.npy_ - For more information, please refer to `~/Photo-SynthSeg/scripts/tutorials/2-generation-explained.py`
 
@@ -61,9 +61,9 @@ _Directory Structure:_ (followed by a description of contents)
 
 * _models-2022_ - Various models trained to segment 3D reconstructed volumes from Photographs
     
-    _**NOTE**_: S{`spacing`}R{`run_id`} means a model trained with a 'fixed-spacing' of `spacing` mm. VS{`run-id`} means 'variable-spacing'. The difference between `VS` and `VS-accordion` is- in `VS` the spacing within a volume is fixed but randomized between batches whereas in `VS-accordion` the spacing is randomized both within a volume as well as between batches. If the model-name ends with a `n`, it means the `n_neutral_labels` is set to some integer. `no-flip` means `flipping` has been set to False.
+    _**NOTE**_: S{`spacing`}R{`run_id`} means a model trained with a 'fixed-spacing' of `spacing` mm. VS{`run-id`} means 'variable-spacing'. The difference between `VS` and `VS-accordion` is- in `VS`, the spacing within a volume is fixed but randomized between batches, whereas in `VS-accordion`, the spacing is randomized both within a volume as well as between batches. If the model name ends with an `n`, it means the `n_neutral_labels` is set to some integer. `no-flip` means `flipping` has been set to False.
 
-    _**NOTE (very important)**_: In continuation of the above description, please use models with an `n` and no `no-flip`.
+    _**NOTE (very important)**_: Continuing the above description, please use models with an `n` and no `no-flip`.
 
 > _**results**_ - Collection of all results
 
@@ -73,13 +73,13 @@ _Directory Structure:_ (followed by a description of contents)
 
 * _20220411_ - This is the latest/final set of results used in the paper. Performed automated segmentations on UW reconstructions using the models mentioned above. The script used to generate this result is `~/scripts/hg_dice_scripts/new.py`.
 
-* _mgh_inference_20230411_ - Performed automated segmentations on MGH reconstructions using final select models. The script used to generate this result is `~/scripts/mgh_inference.py` (in `fixed-spacing` branch).
+* _mgh_inference_20230411_ - Performed automated segmentations on MGH reconstructions using final select models. The script used to generate this result is `~/scripts/mgh_inference.py` (in the `fixed-spacing` branch).
 
 * _new-recons_ - Reconstructions on UW data using updated reconstruction code (aka with interleaved training)
 
 * _old-recons_ - Same as above but before finalizing the reconstruction script. This folder can be safely ignored.
 
-> _**scripts**_ - Collection of python scripts used in the project
+> _**scripts**_ - Collection of Python scripts used in the project
 
 * _commands_ - training*, prediction and few other scripts written by Benjamin, *modified by @hvgazula.
 
@@ -112,11 +112,11 @@ _dice_avg_plots.py_ - Python script to generate boxplots of dice scores across a
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13. _uw_config.py_ - some configuration paramterers for postprocessing
 
-* _tutorials_ - Written by Benjamin. Could be a starting point to understanding the modeling approach behind SynthSeg
+* _tutorials_ - Written by Benjamin. This could be a starting point for understanding the modeling approach behind SynthSeg
 
 > _**submit-pipeline.sh**_ - Please refer to ~/scripts/hg_dice_scripts/new.py or the Makefile for more information
 
-> _**submit-samseg.sh**_ - shell script to run SAMSEG. This was necessitated because SAMSEG was run using freesurfer (but in a very roundabout way)
+> _**submit-samseg.sh**_ - shell script to run SAMSEG. This was necessitated because SAMSEG was run using Freesurfer (but in a very roundabout way)
 
-> _**submit.sh**_ - SLURM submittion script to run make recipes as needed
+> _**submit.sh**_ - SLURM submission script to run Make recipes as needed
 
