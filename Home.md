@@ -44,26 +44,79 @@ _Directory Structure:_ (followed by a description of contents)
     _topo_classes_lh.npy_ - For more information, please refer to `~/Photo-SynthSeg/scripts/tutorials/2-generation-explained.py`
 
 * _SynthSeg_param_files_manual_auto_photos_noCerebellumOrBrainstem_lh_
-* _SynthSeg_test_data_ -  
-
+* _SynthSeg_test_data_ - 
+* _uw_photo_ - Please refer to photo-reconstruction [wiki](https://github.com/MGH-LEMoN/photo-reconstruction/wiki)
 
 > _**ext**_ - External modules used in the project
-* _lab2im_ - `utils.py` is an exact copy of lab2im/utils.py from SynthSeg. Some functions that are dependent on tensorflow/keras have been commented out.
 
-> _**scripts**_
-* _3d_photo_reconstruction.py_ - A local copy* of [mri_3d_photo_recon](https://github.com/freesurfer/freesurfer/blob/dev/mri_3d_photo_recon/mri_3d_photo_recon) but with extra flags to simulate various skips. *Currently, this script is lagging `mri_3d_photo_recon` (but not too far behind).
-* _hcp_replicate_photos.py_ - Script to simulate the HCP experiment. Please take a look at experiment 1 in the paper for more information
-* _hcp_registration_error.py_ - Script to calculate and plot (boxplot) reconstruction error on the data simulated in the above script. Before running this script, you have to run `make hcp_recon`. Please refer to the `Makefile` for more information.
-*  _fig-recon-error.ipynb_ - This notebook is a modified copy of the plotting function from _hcp_registration_error.py_ to plot the final figure used in the manuscript.
-* _*.m_ - For information on the Matlab scripts, please talk to Eugenio. He can explain them better.
+> _**logs**_ - SLURM logs for different recipes/targets run on the cluster
 
-> _**init.sh**_ - Shell script to setup the project in your home directory
+> _**misc**_ - Miscellaneous scripts written for the project
 
-> _**trash**_ - I often maintain a `trash` directory in every project to avoid accidents.
+> _**models**_ - Collection of all Photo-SynthSeg models
 
-> _**results**_
-* _hcp-results-20220912_ - The most up-to-date results from the HCP simulation.
-* _uw_gt_map.csv_ - Index of the ground truth slice for UW data (1-indexing for MATLAB). For more information, please refer to [this page](https://github.com/MGH-LEMoN/photo-reconstruction/wiki/Index-of-GT-slices)
-* _output_gt_slice_idx_hard.txt_ - Index of the ground truth slice for UW data (0-indexing for Python)
+* _jei-model_ - Eugenio trained a fixed spacing (4 mm) model. I'd safely ignore it for now.
 
+* _SynthSeg.h5_ - Model from master branch (irrelevant to photos project)
+
+* _models-2022_ - Various models trained to segment 3D reconstructed volumes from Photographs
+    
+    _**NOTE**_: S{`spacing`}R{`run_id`} means a model trained with a 'fixed-spacing' of `spacing` mm. VS{`run-id`} means 'variable-spacing'. The difference between `VS` and `VS-accordion` is- in `VS` the spacing within a volume is fixed but randomized between batches whereas in `VS-accordion` the spacing is randomized both within a volume as well as between batches. If the model-name ends with a `n`, it means the `n_neutral_labels` is set to some integer. `no-flip` means `flipping` has been set to False.
+
+    _**NOTE (very important)**_: In continuation of the above description, please use models with an `n` and no `no-flip`.
+
+> _**results**_ - Collection of all results
+
+* _20220328_ - Ignore
+
+* _20220407_ - Ignore
+
+* _20220411_ - This is the latest/final set of results used in the paper. Performed automated segmentations on UW reconstructions using the models mentioned above. The script used to generate this result is `~/scripts/hg_dice_scripts/new.py`.
+
+* _mgh_inference_20230411_ - Performed automated segmentations on MGH reconstructions using final select models. The script used to generate this result is `~/scripts/mgh_inference.py` (in `fixed-spacing` branch).
+
+* _new-recons_ - Reconstructions on UW data using updated reconstruction code (aka with interleaved training)
+
+* _old-recons_ - Same as above but before finalizing the reconstruction script. This folder can be safely ignored.
+
+> _**scripts**_ - Collection of python scripts used in the project
+
+* _commands_ - training*, prediction and few other scripts written by Benjamin, *modified by @hvgazula.
+
+* _hg_dice_scripts_ - Scripts written by @hvgazula for post-processing on reconstructions and segmentations
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1. _dice_avg_plots.ipynb_ - Notebook to generate the boxplots of dice scores in the paper
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.
+_dice_avg_plots.py_ - Python script to generate boxplots of dice scores across all models.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3. _dice_calculations.py_ - script to calculate and store dice scores
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4. _dice_config.py_ - configuration file to enable and postprocessing
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 5. _dice_gather.py_ - collect all required files (reconstructions and segmentations) as needed for postprocessing
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  6. _dice_mri_utils.py_ - enables registration or conversion of 'space' of one volume to another for dice calculations
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  7. _dice_plots.py_ - plotting (as the name suggests)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 8. _dice_stats.py_
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 9. _dice_utils.py_ - common utilities across all other scripts in the current directory.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 10. _dice_volumes.py_ - calculate/store volumes
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 11. _new.py_ - postprocessing script (**important**)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  12. _old.py_ - same as above but can be safely ignored.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13. _uw_config.py_ - some configuration paramterers for postprocessing
+
+* _tutorials_ - Written by Benjamin. Could be a starting point to understanding the modeling approach behind SynthSeg
+
+> _**submit-pipeline.sh**_ - Please refer to ~/scripts/hg_dice_scripts/new.py or the Makefile for more information
+
+> _**submit-samseg.sh**_ - shell script to run SAMSEG. This was necessitated because SAMSEG was run using freesurfer (but in a very roundabout way)
+
+> _**submit.sh**_ - SLURM submittion script to run make recipes as needed
 
