@@ -110,7 +110,7 @@ _dice_avg_plots.py_ - Python script to generate boxplots of dice scores across a
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  12. _old.py_ - same as above but can be safely ignored.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13. _uw_config.py_ - some configuration paramterers for postprocessing
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 13. _uw_config.py_ - some configuration parameters for postprocessing
 
 * _tutorials_ - Written by Benjamin. This could be a starting point for understanding the modeling approach behind SynthSeg
 
